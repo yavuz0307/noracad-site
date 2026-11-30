@@ -680,7 +680,7 @@ show();watch(2500,45000);
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check(false)});
 })();
 </script>
-<div id="verbadge" style="position:fixed;right:8px;bottom:8px;z-index:9998;font:700 14px/1 system-ui,sans-serif;color:#fff;background:#1b3328;border-radius:6px;padding:6px 10px;pointer-events:none;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.35);">v 2026.11.30-CITA-GIZLI</div>
+<div id="verbadge" style="position:fixed;right:8px;bottom:8px;z-index:9998;font:700 14px/1 system-ui,sans-serif;color:#fff;background:#1b3328;border-radius:6px;padding:6px 10px;pointer-events:none;user-select:none;box-shadow:0 2px 6px rgba(0,0,0,.35);">v 2026.12.01-KVKK-ONAY2</div>
 
 <!-- Giriş / Lisans kapısı -->
 <div id="authgate">
@@ -9475,6 +9475,28 @@ window.__ncPaketler=function(op){op=op||{};kur();var eski=document.getElementByI
     b.querySelector("button").remove();
     var w=document.createElement("a");w.href=window.__ncWaLink("Merhaba, NoraCAD demosunu kullanıyorum ("+(u.email||"")+"). Lisans hakkında bilgi almak istiyorum.");w.target="_blank";w.rel="noopener";w.title="WhatsApp: "+window.__ncWaYazi;
     w.style.cssText="display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:13px;background:#25D366";w.innerHTML=window.__ncWaIkon.replace(/18/g,"15");b.appendChild(w);document.body.appendChild(b)},function(){})},1000)})();
+
+/* NORA-KVKK-ONAY: KVKK onayi olmayan uyeye bir kez onay penceresi */
+(function(){var n=0,t=setInterval(function(){n++;if(n>120){clearInterval(t);return}var s=SB(),u=window.__USER;if(!s||!u||!document.querySelector(".nc-topbar"))return;clearInterval(t);
+  s.from("profiles").select("kvkk_onay").eq("id",u.id).maybeSingle().then(function(r){if(!r||r.error||!r.data||r.data.kvkk_onay)return;if(document.getElementById("nc-kvkk"))return;
+    var o=document.createElement("div");o.id="nc-kvkk";
+    o.style.cssText="position:fixed;inset:0;z-index:2147483000;background:rgba(10,20,15,.72);display:flex;align-items:center;justify-content:center;padding:16px;font-family:system-ui,sans-serif";
+    o.innerHTML='<div style="background:#fff;color:#1b2a22;max-width:520px;width:100%;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.4);padding:22px 24px">'
+     +'<div style="font:800 19px system-ui;margin-bottom:4px"><span style="color:#1b3328">Nora</span><span style="color:#c9a15a">CAD</span> · KVKK Aydınlatma Metni</div>'
+     +'<div style="font:500 13px/1.55 system-ui;color:#3b4a42;margin:10px 0 12px">6698 sayılı KVKK kapsamında; adınız, e-posta ve telefon bilginiz, giriş ve kullanım kayıtlarınız hesabınızın çalışması, demo/lisans işlemleri ve destek için işlenir. Deneme süresi bitip lisans alınmazsa verileriniz <b>30 gün içinde silinir</b>. KVKK 11. maddedeki haklarınız için <b>yozkan03@hotmail.com</b> adresine yazabilirsiniz.</div>'
+     +'<a href="https://noracad.com/#kvkk" target="_blank" rel="noopener" style="display:inline-block;font:700 13px system-ui;color:#1b6b45;margin-bottom:14px">📄 Aydınlatma metninin tamamını oku</a>'
+     +'<label style="display:flex;gap:9px;align-items:flex-start;font:600 13.5px/1.4 system-ui;cursor:pointer;margin-bottom:14px"><input type="checkbox" id="nc-kvkk-cb" style="width:18px;height:18px;margin-top:1px;cursor:pointer">KVKK Aydınlatma Metni\'ni okudum, kişisel verilerimin bu metne uygun işlenmesini kabul ediyorum.</label>'
+     +'<div id="nc-kvkk-msg" style="font:600 12.5px system-ui;color:#b3261e;min-height:16px;margin-bottom:8px"></div>'
+     +'<div style="display:flex;gap:10px;justify-content:flex-end"><button id="nc-kvkk-cik" style="border:1px solid #c9cfcb;background:#fff;color:#3b4a42;border-radius:9px;padding:9px 14px;font:700 13px system-ui;cursor:pointer">Çıkış yap</button>'
+     +'<button id="nc-kvkk-ok" disabled style="border:none;background:#1b3328;color:#fff;border-radius:9px;padding:9px 16px;font:800 13px system-ui;cursor:pointer;opacity:.45">Onayla ve devam et</button></div></div>';
+    document.body.appendChild(o);
+    var cb=o.querySelector("#nc-kvkk-cb"),ok=o.querySelector("#nc-kvkk-ok"),msg=o.querySelector("#nc-kvkk-msg");
+    cb.onchange=function(){ok.disabled=!cb.checked;ok.style.opacity=cb.checked?"1":".45"};
+    o.querySelector("#nc-kvkk-cik").onclick=function(){try{window.__ncWipeAppCache&&window.__ncWipeAppCache()}catch(e){}s.auth.signOut().then(function(){location.reload()},function(){location.reload()})};
+    ok.onclick=function(){if(!cb.checked)return;ok.disabled=true;msg.style.color="#3b4a42";msg.textContent="Kaydediliyor…";
+      s.rpc("nora_kvkk_onayla").then(function(x){if(x&&x.error){ok.disabled=false;msg.style.color="#b3261e";msg.textContent="Kaydedilemedi, tekrar deneyin. ("+x.error.message+")";return}o.remove()},
+        function(e){ok.disabled=false;msg.style.color="#b3261e";msg.textContent="Bağlantı hatası, tekrar deneyin."})}
+  },function(){})},1000)})();
 
 /* Odeme donusu: ?odeme=basarili / ?odeme=hata */
 (function(){var q=location.search||"";if(!/[?&]odeme=/.test(q))return;var ok=/odeme=basarili/.test(q),ur=(q.match(/urun=([^&]+)/)||[])[1]||"";
