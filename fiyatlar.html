@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoraCAD — Fiyatlar ve Kampanya</title>
-<meta name="description" content="NoraCAD mobilya tasarım ve üretim yazılımı. Yıl sonu kampanyası: Tasarım ve CNC paketleri. Güvenli ödeme: iyzico.">
+<title>NoraCAD — Fiyatlar ve Abonelik</title>
+<meta name="description" content="NoraCAD mobilya tasarım ve üretim yazılımı. Aylık abonelik ve tek seferlik paketler. Güvenli ödeme: iyzico.">
 <style>
   :root{
     --koyu:#16352a; --yesil:#1f7a5a; --amber:#e7a52e; --krem:#f7f5ef;
@@ -25,9 +25,15 @@
   .hero h1{font-size:30px;font-weight:800;margin-bottom:8px}
   .hero p{opacity:.9;font-size:15px}
 
-  .sec{padding:42px 0}
-  .sec h2{font-size:22px;font-weight:800;margin-bottom:4px;color:var(--koyu)}
-  .sec .alt{color:var(--gri);font-size:14px;margin-bottom:22px}
+  .sec{padding:42px 0 10px}
+
+  /* Aylık / Tek seferlik geçiş */
+  .switch{display:inline-flex;background:#fff;border:1px solid var(--cizgi);border-radius:999px;padding:5px;gap:4px;margin-bottom:8px}
+  .switch button{border:0;background:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;color:var(--gri);padding:9px 20px;border-radius:999px;transition:.15s}
+  .switch button.on{background:var(--koyu);color:#fff}
+  .switch .mini{display:block;font-size:11px;font-weight:700;opacity:.75;margin-top:1px}
+  .switch button.on .mini{opacity:.85}
+  .tab-alt{color:var(--gri);font-size:14px;margin:14px 0 22px}
 
   .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
   @media(max-width:720px){.grid{grid-template-columns:1fr}}
@@ -37,13 +43,19 @@
   .rb.gri{background:#eee6d6;color:#7a6a45}
   .pk-ad{font-size:19px;font-weight:800;color:var(--koyu)}
   .pk-tip{font-size:13px;color:var(--gri);margin-bottom:16px}
-  .fiyat{display:flex;align-items:baseline;gap:8px;margin-bottom:2px}
+  .fiyat{display:flex;align-items:baseline;gap:8px;margin-bottom:2px;flex-wrap:wrap}
   .fiyat b{font-size:34px;font-weight:800;color:var(--koyu)}
   .fiyat .kdv{font-size:15px;color:var(--gri);font-weight:700}
+  .fiyat .per{font-size:15px;color:var(--gri);font-weight:700}
   .lans{font-size:12.5px;color:var(--amber);font-weight:700;margin-bottom:18px}
-  ul{list-style:none;margin-top:6px}
+  .lans.bos{visibility:hidden}
+  ul{list-style:none;margin-top:6px;flex:1}
   ul li{position:relative;padding:5px 0 5px 24px;font-size:14px;color:#33413a}
   ul li::before{content:"✓";position:absolute;left:0;top:5px;color:var(--yesil);font-weight:800}
+  .btn{display:block;text-align:center;margin-top:20px;background:var(--yesil);color:#fff;font-weight:800;font-size:15px;padding:13px 18px;border-radius:12px;text-decoration:none}
+  .btn:hover{background:#1a6b4f}
+  .btn.alt{background:#fff;color:var(--koyu);border:1.5px solid var(--yesil)}
+  .btn.alt:hover{background:#f1f8f4}
 
   .odeme{background:#fff;border:1px solid var(--cizgi);border-radius:16px;padding:22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
   .odeme .ic{width:46px;height:46px;border-radius:12px;background:#eef6f1;display:flex;align-items:center;justify-content:center;font-size:22px}
@@ -53,6 +65,7 @@
   footer{background:#14231c;color:#d7ded8;padding:34px 0;font-size:13.5px;margin-top:10px}
   footer a{color:var(--amber);text-decoration:none}
   .note{font-size:12.5px;color:var(--gri);margin-top:14px}
+  [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -63,54 +76,102 @@
       <div class="logo">N</div>
       <div><b>NoraCAD</b><span>Mobilya Tasarım &amp; Üretim Yazılımı</span></div>
     </div>
-    <div class="kampanya-rozet">🎯 YIL SONU KAMPANYASI — yıl sonuna kadar geçerli</div>
+    <div class="kampanya-rozet">🎯 YIL SONU KAMPANYASI — tek seferlik paketlerde, yıl sonuna kadar</div>
     <div class="hero">
       <h1>Fiyatlar ve Paketler</h1>
-      <p>Mobilya tasarımından CNC üretim çıktısına kadar her şey tek programda. Yıl sonuna özel kampanya fiyatlarıyla.</p>
+      <p>Mobilya tasarımından CNC üretim çıktısına kadar her şey tek programda. İster aylık abonelikle başlayın, ister tek seferlik satın alın.</p>
     </div>
   </div>
 </header>
 
 <section class="sec">
   <div class="wrap">
-    <h2>Kampanya Paketleri</h2>
-    <div class="alt">Yıl sonuna kadar geçerli özel fiyatlar.</div>
-    <div class="grid">
-      <div class="card">
-        <div class="rb gri">TASARIM</div>
-        <div class="pk-ad">Tasarım Paketi</div>
-        <div class="pk-tip">Mobilya ve mutfak tasarımı için</div>
-        <div class="fiyat"><b>30.000 ₺</b><span class="kdv">+ KDV</span></div>
-        <div class="lans">Yıl sonu kampanya fiyatı</div>
-        <ul>
-          <li>3D mobilya ve mutfak tasarımı</li>
-          <li>Ölçülü modül oluşturma</li>
-          <li>Kesim listesi</li>
-          <li>Teknik pafta ve montaj çizimleri</li>
-          <li>Kapak şablonları (J kulp, gizli kulp, fugalı, çerçeveli)</li>
-          <li>Kavisli modüller, taç ve baza</li>
-        </ul>
+    <div class="switch" role="tablist">
+      <button id="t-ay" class="on" onclick="setPlan('ay')">Aylık Abonelik<span class="mini">her ay ödeme</span></button>
+      <button id="t-tek" onclick="setPlan('tek')">Tek Seferlik<span class="mini">yıl sonu kampanyası</span></button>
+    </div>
+
+    <!-- AYLIK ABONELİK -->
+    <div id="plan-ay">
+      <div class="tab-alt">Aylık abonelik — istediğiniz zaman iptal edebilirsiniz.</div>
+      <div class="grid">
+        <div class="card">
+          <div class="rb gri">TASARIM</div>
+          <div class="pk-ad">Tasarım Paketi</div>
+          <div class="pk-tip">Mobilya ve mutfak tasarımı için</div>
+          <div class="fiyat"><b>1.400 ₺</b><span class="kdv">+ KDV</span><span class="per">/ ay</span></div>
+          <div class="lans bos">—</div>
+          <ul>
+            <li>3D mobilya ve mutfak tasarımı</li>
+            <li>Ölçülü modül oluşturma</li>
+            <li>Kesim listesi</li>
+            <li>Teknik pafta ve montaj çizimleri</li>
+            <li>Kapak şablonları (J kulp, gizli kulp, fugalı, çerçeveli)</li>
+            <li>Kavisli modüller, taç ve baza</li>
+          </ul>
+          <a class="btn alt" href="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20ayl%C4%B1k%20aboneli%C4%9Fi%20ba%C5%9Flatmak%20istiyorum">WhatsApp'tan abone ol</a>
+        </div>
+        <div class="card vip">
+          <div class="rb">CNC · ÜRETİM İÇİN</div>
+          <div class="pk-ad">CNC Paketi</div>
+          <div class="pk-tip">Tasarım + CNC üretim çıktıları</div>
+          <div class="fiyat"><b>2.100 ₺</b><span class="kdv">+ KDV</span><span class="per">/ ay</span></div>
+          <div class="lans bos">—</div>
+          <ul>
+            <li>Tasarım paketindeki her şey</li>
+            <li>Kesim planı (nesting)</li>
+            <li>CNC'ye NC aktarımı</li>
+            <li>Makineye özel etiketli postlar</li>
+            <li>Etiket basımı ve otomatik etiketleme</li>
+            <li>Üretime hazır tek ZIP çıktısı</li>
+          </ul>
+          <a class="btn" href="https://wa.me/905322156123?text=NoraCAD%20CNC%20ayl%C4%B1k%20aboneli%C4%9Fi%20ba%C5%9Flatmak%20istiyorum">WhatsApp'tan abone ol</a>
+        </div>
       </div>
-      <div class="card vip">
-        <div class="rb">CNC · ÜRETİM İÇİN</div>
-        <div class="pk-ad">CNC Paketi</div>
-        <div class="pk-tip">Tasarım + CNC üretim çıktıları</div>
-        <div class="fiyat"><b>55.000 ₺</b><span class="kdv">+ KDV</span></div>
-        <div class="lans">Yıl sonu kampanya fiyatı</div>
-        <ul>
-          <li>Tasarım paketindeki her şey</li>
-          <li>Kesim planı (nesting)</li>
-          <li>CNC'ye NC aktarımı</li>
-          <li>Makineye özel etiketli postlar</li>
-          <li>Etiket basımı ve otomatik etiketleme</li>
-          <li>Üretime hazır tek ZIP çıktısı</li>
-        </ul>
+    </div>
+
+    <!-- TEK SEFERLİK -->
+    <div id="plan-tek" hidden>
+      <div class="tab-alt">Yıl sonuna kadar geçerli özel kampanya fiyatları — tek seferlik satın alma.</div>
+      <div class="grid">
+        <div class="card">
+          <div class="rb gri">TASARIM</div>
+          <div class="pk-ad">Tasarım Paketi</div>
+          <div class="pk-tip">Mobilya ve mutfak tasarımı için</div>
+          <div class="fiyat"><b>30.000 ₺</b><span class="kdv">+ KDV</span></div>
+          <div class="lans">Yıl sonu kampanya fiyatı</div>
+          <ul>
+            <li>3D mobilya ve mutfak tasarımı</li>
+            <li>Ölçülü modül oluşturma</li>
+            <li>Kesim listesi</li>
+            <li>Teknik pafta ve montaj çizimleri</li>
+            <li>Kapak şablonları (J kulp, gizli kulp, fugalı, çerçeveli)</li>
+            <li>Kavisli modüller, taç ve baza</li>
+          </ul>
+          <a class="btn alt" href="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20tek%20seferlik%20paketi%20almak%20istiyorum">WhatsApp'tan satın al</a>
+        </div>
+        <div class="card vip">
+          <div class="rb">CNC · ÜRETİM İÇİN</div>
+          <div class="pk-ad">CNC Paketi</div>
+          <div class="pk-tip">Tasarım + CNC üretim çıktıları</div>
+          <div class="fiyat"><b>55.000 ₺</b><span class="kdv">+ KDV</span></div>
+          <div class="lans">Yıl sonu kampanya fiyatı</div>
+          <ul>
+            <li>Tasarım paketindeki her şey</li>
+            <li>Kesim planı (nesting)</li>
+            <li>CNC'ye NC aktarımı</li>
+            <li>Makineye özel etiketli postlar</li>
+            <li>Etiket basımı ve otomatik etiketleme</li>
+            <li>Üretime hazır tek ZIP çıktısı</li>
+          </ul>
+          <a class="btn" href="https://wa.me/905322156123?text=NoraCAD%20CNC%20tek%20seferlik%20paketi%20almak%20istiyorum">WhatsApp'tan satın al</a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec">
+<section class="sec" style="padding-top:28px">
   <div class="wrap">
     <div class="odeme">
       <div class="ic">🔒</div>
@@ -119,7 +180,7 @@
         <span>Kart bilgileriniz NoraCAD'e gelmez; ödeme iyzico'nun güvenli sayfasında yapılır.</span>
       </div>
     </div>
-    <div class="note">Fiyatlara KDV dahil değildir (+ KDV). Fiyatlar Türk Lirası (₺) cinsindendir. Kampanya yıl sonuna kadar geçerlidir.</div>
+    <div class="note">Fiyatlara KDV dahil değildir (+ KDV). Fiyatlar Türk Lirası (₺) cinsindendir. Aylık abonelik her ay yenilenir; istediğiniz zaman iptal edebilirsiniz. Tek seferlik kampanya fiyatları yıl sonuna kadar geçerlidir.</div>
   </div>
 </section>
 
@@ -135,6 +196,15 @@
     <div style="font-size:13px;opacity:.85">NoraCAD — Yavuz Özkan · İletişim: <a href="mailto:yozkan03@hotmail.com" style="color:#e7a52e;text-decoration:none">yozkan03@hotmail.com</a> · © <span id="yil"></span></div>
   </div>
 </footer>
-<script>document.getElementById("yil").textContent=new Date().getFullYear();</script>
+<script>
+document.getElementById("yil").textContent=new Date().getFullYear();
+function setPlan(p){
+  var ay=p==="ay";
+  document.getElementById("plan-ay").hidden=!ay;
+  document.getElementById("plan-tek").hidden=ay;
+  document.getElementById("t-ay").classList.toggle("on",ay);
+  document.getElementById("t-tek").classList.toggle("on",!ay);
+}
+</script>
 </body>
 </html>
