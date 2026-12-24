@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NoraCAD — Fiyatlar ve Abonelik</title>
-<meta name="description" content="NoraCAD mobilya tasarım ve üretim yazılımı. Aylık abonelik ve tek seferlik paketler. Güvenli ödeme: iyzico.">
+<title>NoraCAD — Fiyatlar</title>
+<meta name="description" content="NoraCAD mobilya tasarım ve üretim yazılımı. Aylık ve tek seferlik paketler. Güvenli ödeme: iyzico.">
 <style>
   :root{
     --koyu:#16352a; --yesil:#1f7a5a; --amber:#e7a52e; --krem:#f7f5ef;
@@ -54,6 +54,7 @@
   ul li::before{content:"✓";position:absolute;left:0;top:5px;color:var(--yesil);font-weight:800}
   .btn{display:block;text-align:center;margin-top:20px;background:var(--yesil);color:#fff;font-weight:800;font-size:15px;padding:13px 18px;border-radius:12px;text-decoration:none}
   .btn:hover{background:#1a6b4f}
+  .wp{display:block;text-align:center;margin-top:10px;font-size:13px;font-weight:700;color:var(--gri)}
   .btn.alt{background:#fff;color:var(--koyu);border:1.5px solid var(--yesil)}
   .btn.alt:hover{background:#f1f8f4}
 
@@ -79,7 +80,7 @@
     <div class="kampanya-rozet">🎯 YIL SONU KAMPANYASI — tek seferlik paketlerde, yıl sonuna kadar</div>
     <div class="hero">
       <h1>Fiyatlar ve Paketler</h1>
-      <p>Mobilya tasarımından CNC üretim çıktısına kadar her şey tek programda. İster aylık abonelikle başlayın, ister tek seferlik satın alın.</p>
+      <p>Mobilya tasarımından CNC üretim çıktısına kadar her şey tek programda. İster aylık başlayın, ister tek seferlik satın alın.</p>
     </div>
   </div>
 </header>
@@ -87,19 +88,20 @@
 <section class="sec">
   <div class="wrap">
     <div class="switch" role="tablist">
-      <button id="t-ay" class="on" onclick="setPlan('ay')">Aylık Abonelik<span class="mini">her ay ödeme</span></button>
+      <button id="t-ay" class="on" onclick="setPlan('ay')">Aylık<span class="mini">1 aylık kullanım</span></button>
       <button id="t-tek" onclick="setPlan('tek')">Tek Seferlik<span class="mini">yıl sonu kampanyası</span></button>
     </div>
 
     <!-- AYLIK ABONELİK -->
     <div id="plan-ay">
-      <div class="tab-alt">Aylık abonelik — istediğiniz zaman iptal edebilirsiniz.</div>
+      <div class="tab-alt">1 aylık (30 gün) kullanım. Otomatik yenilenmez, kartınızdan tekrar çekim yapılmaz; devam etmek isterseniz yeniden ödersiniz.</div>
       <div class="grid">
         <div class="card">
           <div class="rb gri">TASARIM</div>
           <div class="pk-ad">Tasarım Paketi</div>
           <div class="pk-tip">Mobilya ve mutfak tasarımı için</div>
           <div class="fiyat"><b>1.400 ₺</b><span class="kdv">+ KDV</span><span class="per">/ ay</span></div>
+          <div style="font-size:13px;color:var(--gri);font-weight:600;margin-bottom:4px">KDV dahil 1.680 ₺ / ay</div>
           <div class="lans bos">—</div>
           <ul>
             <li>3D mobilya ve mutfak tasarımı</li>
@@ -109,13 +111,15 @@
             <li>Kapak şablonları (J kulp, gizli kulp, fugalı, çerçeveli)</li>
             <li>Kavisli modüller, taç ve baza</li>
           </ul>
-          <a class="btn alt" href="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20ayl%C4%B1k%20aboneli%C4%9Fi%20ba%C5%9Flatmak%20istiyorum">WhatsApp'tan abone ol</a>
+          <a class="btn alt" href="https://iyzi.link/AK-Xcw" target="_blank" rel="noopener">1 aylık satın al</a>
+          <a class="wp" href="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20ayl%C4%B1k%20aboneli%C4%9Fi%20ba%C5%9Flatmak%20istiyorum" target="_blank" rel="noopener">Sorunuz mu var? WhatsApp</a>
         </div>
         <div class="card vip">
           <div class="rb">CNC · ÜRETİM İÇİN</div>
           <div class="pk-ad">CNC Paketi</div>
           <div class="pk-tip">Tasarım + CNC üretim çıktıları</div>
           <div class="fiyat"><b>2.100 ₺</b><span class="kdv">+ KDV</span><span class="per">/ ay</span></div>
+          <div style="font-size:13px;color:var(--gri);font-weight:600;margin-bottom:4px">KDV dahil 2.520 ₺ / ay</div>
           <div class="lans bos">—</div>
           <ul>
             <li>Tasarım paketindeki her şey</li>
@@ -125,7 +129,8 @@
             <li>Etiket basımı ve otomatik etiketleme</li>
             <li>Üretime hazır tek ZIP çıktısı</li>
           </ul>
-          <a class="btn" href="https://wa.me/905322156123?text=NoraCAD%20CNC%20ayl%C4%B1k%20aboneli%C4%9Fi%20ba%C5%9Flatmak%20istiyorum">WhatsApp'tan abone ol</a>
+          <a class="btn" href="https://iyzi.link/AK-XdA" target="_blank" rel="noopener">1 aylık satın al</a>
+          <a class="wp" href="https://wa.me/905322156123?text=NoraCAD%20CNC%20ayl%C4%B1k%20aboneli%C4%9Fi%20ba%C5%9Flatmak%20istiyorum" target="_blank" rel="noopener">Sorunuz mu var? WhatsApp</a>
         </div>
       </div>
     </div>
@@ -139,6 +144,7 @@
           <div class="pk-ad">Tasarım Paketi</div>
           <div class="pk-tip">Mobilya ve mutfak tasarımı için</div>
           <div class="fiyat"><b>30.000 ₺</b><span class="kdv">+ KDV</span></div>
+          <div style="font-size:13px;color:var(--gri);font-weight:600;margin-bottom:4px">KDV dahil 36.000 ₺</div>
           <div class="lans">Yıl sonu kampanya fiyatı</div>
           <ul>
             <li>3D mobilya ve mutfak tasarımı</li>
@@ -148,13 +154,15 @@
             <li>Kapak şablonları (J kulp, gizli kulp, fugalı, çerçeveli)</li>
             <li>Kavisli modüller, taç ve baza</li>
           </ul>
-          <a class="btn alt" href="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20tek%20seferlik%20paketi%20almak%20istiyorum">WhatsApp'tan satın al</a>
+          <a class="btn alt" href="https://iyzi.link/AK-XcA" target="_blank" rel="noopener" data-son="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20tek%20seferlik%20paketi%20almak%20istiyorum">Kartla satın al</a>
+          <a class="wp" href="https://wa.me/905322156123?text=NoraCAD%20Tasar%C4%B1m%20tek%20seferlik%20paketi%20almak%20istiyorum" target="_blank" rel="noopener">Sorunuz mu var? WhatsApp</a>
         </div>
         <div class="card vip">
           <div class="rb">CNC · ÜRETİM İÇİN</div>
           <div class="pk-ad">CNC Paketi</div>
           <div class="pk-tip">Tasarım + CNC üretim çıktıları</div>
           <div class="fiyat"><b>55.000 ₺</b><span class="kdv">+ KDV</span></div>
+          <div style="font-size:13px;color:var(--gri);font-weight:600;margin-bottom:4px">KDV dahil 66.000 ₺</div>
           <div class="lans">Yıl sonu kampanya fiyatı</div>
           <ul>
             <li>Tasarım paketindeki her şey</li>
@@ -164,7 +172,8 @@
             <li>Etiket basımı ve otomatik etiketleme</li>
             <li>Üretime hazır tek ZIP çıktısı</li>
           </ul>
-          <a class="btn" href="https://wa.me/905322156123?text=NoraCAD%20CNC%20tek%20seferlik%20paketi%20almak%20istiyorum">WhatsApp'tan satın al</a>
+          <a class="btn" href="https://iyzi.link/AK-XcQ" target="_blank" rel="noopener" data-son="https://wa.me/905322156123?text=NoraCAD%20CNC%20tek%20seferlik%20paketi%20almak%20istiyorum">Kartla satın al</a>
+          <a class="wp" href="https://wa.me/905322156123?text=NoraCAD%20CNC%20tek%20seferlik%20paketi%20almak%20istiyorum" target="_blank" rel="noopener">Sorunuz mu var? WhatsApp</a>
         </div>
       </div>
     </div>
@@ -177,10 +186,10 @@
       <div class="ic">🔒</div>
       <div class="t">
         <b>Güvenli ödeme: iyzico</b>
-        <span>Kart bilgileriniz NoraCAD'e gelmez; ödeme iyzico'nun güvenli sayfasında yapılır.</span>
+        <span>Kart bilgileriniz NoraCAD'e gelmez; ödeme iyzico'nun güvenli sayfasında yapılır. Ödeme sayfasında NoraCAD hesabınızın e-postasını yazın; lisansınız o hesaba açılır. Satın alarak <a href="/mesafeli-satis-sozlesmesi.html">Mesafeli Satış Sözleşmesi</a>'ni ve <a href="/iptal-iade.html">İptal ve İade</a> koşullarını kabul etmiş olursunuz.</span>
       </div>
     </div>
-    <div class="note">Fiyatlara KDV dahil değildir (+ KDV). Fiyatlar Türk Lirası (₺) cinsindendir. Aylık abonelik her ay yenilenir; istediğiniz zaman iptal edebilirsiniz. Tek seferlik kampanya fiyatları yıl sonuna kadar geçerlidir.</div>
+    <div class="note">Fiyatlar KDV hariç gösterilmiştir; KDV (%20) dahil tutar her paketin altında yazar. Fiyatlar Türk Lirası (₺) cinsindendir. Aylık paket 30 günlüktür, otomatik yenilenmez. Tek seferlik kampanya fiyatları yıl sonuna kadar geçerlidir.</div>
   </div>
 </section>
 
@@ -201,6 +210,8 @@
 </footer>
 <script>
 document.getElementById("yil").textContent=new Date().getFullYear();
+/* kampanya linkleri 31 Aralik 2026 23:30'da kapanir: sonrasinda WhatsApp */
+if(Date.now()>Date.parse("2026-12-31T23:30:00+03:00"))document.querySelectorAll("[data-son]").forEach(function(a){a.href=a.getAttribute("data-son");a.textContent="WhatsApp'tan bilgi al"});
 function setPlan(p){
   var ay=p==="ay";
   document.getElementById("plan-ay").hidden=!ay;
